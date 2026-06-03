@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V-Optimale BTP — L'agent email du Chef de Projet</title>
+  <title>Crux for Construction — L'agent email du Chef de Projet</title>
   <meta name="description" content="Agent IA spécialisé BTP qui trie votre boîte mail Outlook, génère vos brouillons de réponse, et vous alerte sur Telegram en cas d'urgence. 89€/mois tout inclus." />
-  <meta property="og:title" content="V-Optimale BTP — L'agent email du Chef de Projet" />
+  <meta property="og:title" content="Crux for Construction — L'agent email du Chef de Projet" />
   <meta property="og:description" content="30 minutes gagnées par jour. 89€/mois. Spécialement entraîné BTP." />
   <meta property="og:type" content="website" />
 
@@ -231,6 +231,27 @@
       color: var(--muted);
       margin-top: 12px;
       line-height: 1.4;
+    }
+
+    /* Film intégré */
+    .film-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      border: 3px solid var(--ink);
+      box-shadow: 12px 12px 0 var(--orange);
+      background: #0A0A0A;
+      overflow: hidden;
+    }
+    .film-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
 
     /* Sections */
@@ -555,7 +576,7 @@
 </head>
 <body>
   <nav class="nav">
-    <a href="#" class="nav-brand">V-OPTIMALE<span class="accent">.BTP</span></a>
+    <a href="#" class="nav-brand">CRUX<span class="accent"> for Construction</span></a>
     <a href="#contact" class="nav-cta">Réserver une démo</a>
   </nav>
 
@@ -567,14 +588,14 @@
         chaque <span class="highlight">lundi matin</span> ?
       </h1>
       <p class="hero-sub">
-        V-Optimale BTP est un agent IA qui tourne 24/7 sur votre boîte Outlook.
+        Crux est un agent IA qui tourne 24/7 sur votre boîte Outlook.
         À 9h, votre digest est prêt : <strong>3 priorités</strong>, brouillons de réponse,
         et <strong>alertes urgentes sur votre mobile en 30 secondes</strong>.
         Spécialement entraîné pour les CDP en bâtiment et travaux publics.
       </p>
       <div class="hero-ctas">
         <a href="#contact" class="btn-primary">→ Réserver 14 jours d'essai</a>
-        <a href="#how" class="btn-secondary">Voir comment ça marche</a>
+        <a href="#film" class="btn-secondary">▶ Voir le film (60s)</a>
       </div>
       <div class="hero-stats">
         <div class="hero-stat">
@@ -596,6 +617,16 @@
       </div>
     </div>
   </header>
+
+  <section id="film">
+    <div class="container">
+      <div class="section-tag">/ Démo — 60 secondes</div>
+      <h2 class="section-title">Crux, en 60 secondes.</h2>
+      <div class="film-frame">
+        <iframe src="film/index.html" title="Film Crux for Construction" allow="autoplay; fullscreen" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
 
   <section class="problems" id="problem">
     <div class="container">
@@ -670,7 +701,7 @@
           <tr>
             <th></th>
             <th>Microsoft Copilot</th>
-            <th class="v-col-h">V-Optimale BTP</th>
+            <th class="v-col-h">Crux</th>
           </tr>
         </thead>
         <tbody>
@@ -784,7 +815,7 @@
         </div>
         <div class="faq-item">
           <div class="faq-q">J'ai déjà essayé un outil IA, ça n'a pas marché.</div>
-          <div class="faq-a">Quel outil et qu'est-ce qui n'a pas marché ? La plupart sont des chatbots généralistes qu'il faut solliciter. V-Optimale est différent : <strong>agent autonome</strong> qui connaît VOS chantiers et qui vous livre le résultat à 9h sans rien lui demander. C'est un employé virtuel, pas un assistant.</div>
+          <div class="faq-a">Quel outil et qu'est-ce qui n'a pas marché ? La plupart sont des chatbots généralistes qu'il faut solliciter. Crux est différent : <strong>agent autonome</strong> qui connaît VOS chantiers et qui vous livre le résultat à 9h sans rien lui demander. C'est un employé virtuel, pas un assistant.</div>
         </div>
         <div class="faq-item">
           <div class="faq-q">Et si je veux arrêter ?</div>
@@ -802,14 +833,14 @@
     <div class="container">
       <h2>14 jours d'essai.<br/>Remboursé si vous gagnez<br/>pas 30 min/jour.</h2>
       <p>Je configure votre compte demain. Vous testez sur VOS chantiers. Si dans 14 jours ça ne sert à rien, on arrête sans facture.</p>
-      <a href="mailto:gregoire.fissore.btp@outlook.com?subject=Demande%20de%20d%C3%A9mo%20V-Optimale%20BTP&amp;body=Bonjour%20Gr%C3%A9goire%2C%0A%0AJe%20suis%20Chef%20de%20Projet%20BTP%20et%20je%20souhaite%20essayer%20V-Optimale.%0A%0AMon%20entreprise%20%3A%20%0AMa%20fonction%20%3A%20%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20%0AMon%20mail%20boulot%20%3A%20%0ANb%20de%20chantiers%20actifs%20%3A%20%0A%0AMerci%20%21" class="btn-primary">→ Réserver 15 min avec Grégoire</a>
+      <a href="mailto:gregoire.fissore.btp@outlook.com?subject=Demande%20de%20d%C3%A9mo%20Crux&amp;body=Bonjour%20Gr%C3%A9goire%2C%0A%0AJe%20suis%20Chef%20de%20Projet%20BTP%20et%20je%20souhaite%20essayer%20Crux.%0A%0AMon%20entreprise%20%3A%20%0AMa%20fonction%20%3A%20%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20%0AMon%20mail%20boulot%20%3A%20%0ANb%20de%20chantiers%20actifs%20%3A%20%0A%0AMerci%20%21" class="btn-primary">→ Réserver 15 min avec Grégoire</a>
     </div>
   </section>
 
   <footer>
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand">V-OPTIMALE<span class="accent">.BTP</span></div>
+        <div class="footer-brand">CRUX<span class="accent"> for Construction</span></div>
         <div class="footer-links">
           <a href="#problem">Problème</a>
           <a href="#how">Comment</a>
