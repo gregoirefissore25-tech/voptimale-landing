@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V-Optimale BTP — L'agent email du Chef de Projet</title>
+  <meta name="description" content="Agent IA spécialisé BTP qui trie votre boîte mail Outlook, génère vos brouillons de réponse, et vous alerte sur Telegram en cas d'urgence. 89€/mois tout inclus." />
+  <meta property="og:title" content="V-Optimale BTP — L'agent email du Chef de Projet" />
+  <meta property="og:description" content="30 minutes gagnées par jour. 89€/mois. Spécialement entraîné BTP." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FAFAF7;
+      --bg-paper: #F2F0E8;
+      --ink: #0A0A0A;
+      --ink-soft: #2A2A2A;
+      --muted: #6B6B6B;
+      --orange: #FF6B00;
+      --orange-soft: #FFE5D1;
+      --navy: #0F1F3D;
+      --green: #1F7A4D;
+      --red: #DC2626;
+      --line: #1F1F1F;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      line-height: 1.5;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(0,0,0,0.02) 1px, transparent 1px),
+        radial-gradient(circle at 75% 75%, rgba(0,0,0,0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Archivo Black', sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 2px solid var(--ink);
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-brand {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .nav-brand .accent { color: var(--orange); }
+    .nav-cta {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 12px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      transition: all 0.15s ease;
+    }
+    .nav-cta:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 100px 0 80px;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      right: -50px;
+      width: 220px;
+      height: 220px;
+      background: var(--orange);
+      opacity: 0.08;
+      border-radius: 50%;
+      filter: blur(40px);
+      z-index: 0;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      background: var(--ink);
+      padding: 6px 12px;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: clamp(44px, 7.5vw, 108px);
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 .strike {
+      text-decoration: line-through;
+      text-decoration-thickness: 6px;
+      text-decoration-color: var(--orange);
+      color: var(--muted);
+    }
+    .hero h1 .highlight {
+      color: var(--orange);
+      display: inline-block;
+      transform: rotate(-1.5deg);
+    }
+    .hero-sub {
+      font-size: clamp(17px, 1.6vw, 21px);
+      max-width: 720px;
+      color: var(--ink-soft);
+      margin-bottom: 48px;
+      font-weight: 400;
+      line-height: 1.55;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 72px;
+      position: relative;
+      z-index: 1;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 18px 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      transition: all 0.15s ease;
+      font-size: 13px;
+      box-shadow: 6px 6px 0 var(--orange);
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--orange);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      padding: 18px 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      transition: all 0.15s ease;
+      font-size: 13px;
+      display: inline-block;
+    }
+    .btn-secondary:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 32px;
+      border-top: 2px solid var(--ink);
+      padding-top: 48px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-stat .num {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 52px;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .hero-stat .num .small {
+      font-size: 0.45em;
+      color: var(--ink);
+      margin-left: 4px;
+    }
+    .hero-stat .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    section {
+      padding: 100px 0;
+      border-top: 2px solid var(--ink);
+      position: relative;
+    }
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(36px, 4.5vw, 60px);
+      margin-bottom: 56px;
+      max-width: 900px;
+    }
+
+    /* Problem */
+    .problems {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .problems .section-tag { color: var(--orange); }
+    .problems .section-title { color: var(--bg); }
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      border: 2px solid var(--bg);
+    }
+    .problem {
+      padding: 40px 32px;
+      border: 1px solid var(--bg);
+    }
+    .problem .num {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 64px;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .problem .label {
+      font-size: 15px;
+      color: rgba(250, 250, 247, 0.85);
+      line-height: 1.45;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      border: 2px solid var(--ink);
+    }
+    .feature {
+      padding: 36px 32px;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      transition: background 0.2s ease;
+    }
+    .feature:hover {
+      background: var(--bg-paper);
+    }
+    .feature-icon {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 0.18em;
+      margin-bottom: 16px;
+    }
+    .feature h3 {
+      font-size: 22px;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+      text-transform: none;
+    }
+    .feature p {
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* Compare */
+    .compare { background: var(--bg-paper); }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid var(--ink);
+      background: var(--bg);
+    }
+    .compare-table th, .compare-table td {
+      padding: 18px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--ink);
+      border-right: 1px solid var(--ink);
+      font-size: 15px;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table td:last-child, .compare-table th:last-child { border-right: none; }
+    .compare-table th {
+      background: var(--ink);
+      color: var(--bg);
+      font-family: 'Archivo Black', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 13px;
+    }
+    .compare-table .v-col { background: rgba(255, 107, 0, 0.06); }
+    .compare-table .v-col-h { background: var(--orange); color: var(--ink); }
+    .compare-table .icon {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+    .compare-table .yes { color: var(--green); }
+    .compare-table .no { color: var(--red); }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .price-card {
+      border: 2px solid var(--ink);
+      padding: 32px 28px;
+      background: var(--bg);
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+    .price-card:hover { transform: translateY(-4px); }
+    .price-card.featured {
+      background: var(--ink);
+      color: var(--bg);
+      transform: translateY(-16px);
+    }
+    .price-card.featured:hover { transform: translateY(-20px); }
+    .price-card.featured .price-tag .num { color: var(--orange); }
+    .price-card .price-badge {
+      position: absolute;
+      top: -14px;
+      left: 24px;
+      background: var(--orange);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      padding: 5px 12px;
+      border: 2px solid var(--ink);
+    }
+    .price-card h3 {
+      font-size: 22px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+    .price-card .subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+    }
+    .price-card.featured .subtitle { color: rgba(250,250,247,0.6); }
+    .price-tag {
+      font-family: 'Archivo Black', sans-serif;
+      margin: 16px 0 24px;
+      line-height: 1;
+    }
+    .price-tag .num { font-size: 56px; }
+    .price-tag .small { font-size: 14px; color: var(--muted); margin-left: 4px; }
+    .price-card.featured .price-tag .small { color: rgba(250,250,247,0.6); }
+    .price-card ul {
+      list-style: none;
+      margin: 24px 0;
+    }
+    .price-card li {
+      padding: 10px 0;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .price-card li::before {
+      content: '✓';
+      color: var(--orange);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .price-card.featured li {
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .price-card .btn-price {
+      width: 100%;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 900px; }
+    .faq-item {
+      border-bottom: 2px solid var(--ink);
+      padding: 24px 0;
+    }
+    .faq-item:first-child { border-top: 2px solid var(--ink); }
+    .faq-q {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 20px;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+      text-transform: none;
+      line-height: 1.25;
+    }
+    .faq-a {
+      color: var(--ink-soft);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      background: var(--orange);
+      color: var(--ink);
+      padding: 120px 0;
+      text-align: center;
+      border: 0;
+      border-top: 2px solid var(--ink);
+    }
+    .final-cta h2 {
+      font-size: clamp(40px, 5.5vw, 88px);
+      margin-bottom: 32px;
+      line-height: 1;
+    }
+    .final-cta p {
+      font-size: 18px;
+      margin-bottom: 48px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.55;
+    }
+    .final-cta .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      box-shadow: 6px 6px 0 var(--bg);
+      font-size: 15px;
+      padding: 22px 36px;
+    }
+    .final-cta .btn-primary:hover {
+      box-shadow: 9px 9px 0 var(--bg);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 56px 0;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-brand {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 16px;
+    }
+    .footer-brand .accent { color: var(--orange); }
+    .footer-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: rgba(250,250,247,0.5);
+      letter-spacing: 0.05em;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+    .footer-links a {
+      color: rgba(250,250,247,0.8);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--orange); }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .hero { padding: 60px 0 60px; }
+      section { padding: 64px 0; }
+      .container { padding: 0 20px; }
+      .nav { padding: 12px 20px; }
+      .price-card.featured { transform: none; }
+      .price-card.featured:hover { transform: translateY(-4px); }
+      .hero-ctas { flex-direction: column; align-items: flex-start; }
+      .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+      .footer-grid { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="#" class="nav-brand">V-OPTIMALE<span class="accent">.BTP</span></a>
+    <a href="#contact" class="nav-cta">Réserver une démo</a>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="hero-tag">[ L'agent email du Chef de Projet BTP ]</span>
+      <h1>
+        <span class="strike">2 heures</span> à trier vos mails<br/>
+        chaque <span class="highlight">lundi matin</span> ?
+      </h1>
+      <p class="hero-sub">
+        V-Optimale BTP est un agent IA qui tourne 24/7 sur votre boîte Outlook.
+        À 9h, votre digest est prêt : <strong>3 priorités</strong>, brouillons de réponse,
+        et <strong>alertes urgentes sur votre mobile en 30 secondes</strong>.
+        Spécialement entraîné pour les CDP en bâtiment et travaux publics.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">→ Réserver 14 jours d'essai</a>
+        <a href="#how" class="btn-secondary">Voir comment ça marche</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">30<span class="small">min</span></div>
+          <div class="label">Économisées<br/>par jour</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">89<span class="small">€</span></div>
+          <div class="label">par mois<br/>tout inclus</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">30<span class="small">sec</span></div>
+          <div class="label">Push mobile<br/>sur urgent</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">24/7</div>
+          <div class="label">Agent autonome<br/>sans prompt</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="problems" id="problem">
+    <div class="container">
+      <div class="section-tag">/ 01 — Le problème</div>
+      <h2 class="section-title">Le lundi matin BTP, en chiffres :</h2>
+      <div class="problems-grid">
+        <div class="problem">
+          <div class="num">80</div>
+          <div class="label">mails non lus<br/>à 7h30 lundi</div>
+        </div>
+        <div class="problem">
+          <div class="num">2h</div>
+          <div class="label">passées à trier<br/>avant le café</div>
+        </div>
+        <div class="problem">
+          <div class="num">1/10</div>
+          <div class="label">mails urgents<br/>ratés / semaine</div>
+        </div>
+        <div class="problem">
+          <div class="num">3h</div>
+          <div class="label">le dimanche soir<br/>à préparer lundi</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="container">
+      <div class="section-tag">/ 02 — La solution</div>
+      <h2 class="section-title">6 choses qu'aucun outil M365 ne sait faire.</h2>
+      <div class="features-grid">
+        <div class="feature">
+          <div class="feature-icon">01 / DIGEST</div>
+          <h3>Digest matinal à 9h</h3>
+          <p>Synthèse en 3 phrases. Top 3 actions du jour. Brouillons déjà rédigés. Vous arrivez au bureau, c'est trié.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">02 / URGENT</div>
+          <h3>Alerte mobile 30 sec</h3>
+          <p>Coordo SPS, accident, MOA en panique : ping sur votre Telegram en moins d'une minute. Même en voiture.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">03 / HEBDO</div>
+          <h3>Synthèse vendredi 16h</h3>
+          <p>Votre réunion de chantier de lundi est prête. Par chantier. Avec les engagements ouverts et les points à traiter.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">04 / SUIVI</div>
+          <h3>Engagements jamais oubliés</h3>
+          <p>"Je vous envoie le devis vendredi" → l'agent vous rappelle si vous oubliez, avant que le client le fasse.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">05 / MÉTIER</div>
+          <h3>Personnalisé BTP</h3>
+          <p>OS, situations, modificatifs, OPR, QHSE, EPI. Votre agent parle votre métier, pas le SaaS bullshit.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">06 / RGPD</div>
+          <h3>Hébergé en Europe</h3>
+          <p>Frankfurt, RGPD-native. Vos mails ne quittent jamais l'UE. Compatible marchés publics et MOA secteur public.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare">
+    <div class="container">
+      <div class="section-tag">/ 03 — Comparaison</div>
+      <h2 class="section-title">Et Copilot, vous direz ?</h2>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Microsoft Copilot</th>
+            <th class="v-col-h">V-Optimale BTP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Prix mensuel</strong></td>
+            <td>50€ + licence M365 E5</td>
+            <td class="v-col"><strong>89€ all-in</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Spécialisation BTP</strong></td>
+            <td><span class="icon no">✗</span>Non</td>
+            <td class="v-col"><span class="icon yes">✓</span>Oui (OS, OPR, EPI, MOA...)</td>
+          </tr>
+          <tr>
+            <td><strong>Push mobile urgences</strong></td>
+            <td><span class="icon no">✗</span>Non</td>
+            <td class="v-col"><span class="icon yes">✓</span>Telegram &lt; 30 sec</td>
+          </tr>
+          <tr>
+            <td><strong>Synthèse hebdo par chantier</strong></td>
+            <td><span class="icon no">✗</span>Non</td>
+            <td class="v-col"><span class="icon yes">✓</span>Auto, vendredi 16h</td>
+          </tr>
+          <tr>
+            <td><strong>Suivi des engagements</strong></td>
+            <td><span class="icon no">✗</span>Non</td>
+            <td class="v-col"><span class="icon yes">✓</span>Relance automatique</td>
+          </tr>
+          <tr>
+            <td><strong>Brouillons personnalisés</strong></td>
+            <td>Génériques</td>
+            <td class="v-col"><span class="icon yes">✓</span>Templates BTP métier</td>
+          </tr>
+          <tr>
+            <td><strong>Hébergement</strong></td>
+            <td>USA</td>
+            <td class="v-col">Europe (Frankfurt)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="section-tag">/ 04 — Tarifs</div>
+      <h2 class="section-title">Pas de licence M365. Pas d'add-on. Pas de surprise.</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Solo</h3>
+          <div class="subtitle">1 utilisateur</div>
+          <div class="price-tag">
+            <span class="num">139€</span>
+            <span class="small">/mois</span>
+          </div>
+          <ul>
+            <li>1 chef de projet</li>
+            <li>Boîte Outlook ou Microsoft 365</li>
+            <li>Toutes les fonctionnalités</li>
+            <li>Support email sous 24h</li>
+          </ul>
+          <a href="#contact" class="btn-secondary btn-price">Réserver</a>
+        </div>
+        <div class="price-card featured">
+          <div class="price-badge">EARLY ADOPTER</div>
+          <h3>Solo Early</h3>
+          <div class="subtitle">Limité aux 10 premiers</div>
+          <div class="price-tag">
+            <span class="num">89€</span>
+            <span class="small">/mois</span>
+          </div>
+          <ul>
+            <li>Prix verrouillé à vie</li>
+            <li>Onboarding 1-to-1 inclus</li>
+            <li>Features beta en avant-première</li>
+            <li>Support direct WhatsApp/Telegram</li>
+          </ul>
+          <a href="#contact" class="btn-primary btn-price">Réserver →</a>
+        </div>
+        <div class="price-card">
+          <h3>Équipe</h3>
+          <div class="subtitle">Dès 3 utilisateurs</div>
+          <div class="price-tag">
+            <span class="num">129€</span>
+            <span class="small">/user/mois</span>
+          </div>
+          <ul>
+            <li>Templates partagés équipe</li>
+            <li>Synthèse hebdo agrégée multi-CDP</li>
+            <li>Support prioritaire</li>
+            <li>Console admin équipe</li>
+          </ul>
+          <a href="#contact" class="btn-secondary btn-price">Réserver</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-tag">/ 05 — Questions fréquentes</div>
+      <h2 class="section-title">Ce qu'on me demande tout le temps.</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Est-ce que l'IA va envoyer des mails à ma place sans contrôle ?</div>
+          <div class="faq-a">Non, jamais. Aucun mail n'est envoyé automatiquement. L'agent prépare des brouillons que <strong>VOUS validez en un clic</strong>. Sur tout ce qui engage l'entreprise — avenant, prix, délai, validation MOA — il marque automatiquement <strong>[À VALIDER]</strong> pour vous forcer à passer en validation interne avant envoi.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Et la sécurité de mes données ?</div>
+          <div class="faq-a">Hébergement Frankfurt, RGPD-native, conforme aux exigences des marchés publics. Vos mails ne quittent jamais l'UE. Aucune donnée n'est utilisée pour entraîner d'autres modèles. Conditions générales explicites et auditables.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">J'ai déjà essayé un outil IA, ça n'a pas marché.</div>
+          <div class="faq-a">Quel outil et qu'est-ce qui n'a pas marché ? La plupart sont des chatbots généralistes qu'il faut solliciter. V-Optimale est différent : <strong>agent autonome</strong> qui connaît VOS chantiers et qui vous livre le résultat à 9h sans rien lui demander. C'est un employé virtuel, pas un assistant.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Et si je veux arrêter ?</div>
+          <div class="faq-a">14 jours d'essai en conditions réelles. Si vous ne gagnez pas <strong>30 minutes par jour</strong>, vous arrêtez et je rembourse intégralement. Sans question. Sans engagement minimum. Sans paperasse.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Comment se passe l'installation ?</div>
+          <div class="faq-a">15 minutes avec moi en visio. Vous donnez accès à votre boîte Outlook via Microsoft (révocable à tout moment), vous me listez vos chantiers actifs et vos MOA/MOE principaux. C'est fini. Le lendemain matin à 9h, votre premier digest arrive.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta" id="contact">
+    <div class="container">
+      <h2>14 jours d'essai.<br/>Remboursé si vous gagnez<br/>pas 30 min/jour.</h2>
+      <p>Je configure votre compte demain. Vous testez sur VOS chantiers. Si dans 14 jours ça ne sert à rien, on arrête sans facture.</p>
+      <a href="mailto:gregoire.fissore.btp@outlook.com?subject=Demande%20de%20d%C3%A9mo%20V-Optimale%20BTP&amp;body=Bonjour%20Gr%C3%A9goire%2C%0A%0AJe%20suis%20Chef%20de%20Projet%20BTP%20et%20je%20souhaite%20essayer%20V-Optimale.%0A%0AMon%20entreprise%20%3A%20%0AMa%20fonction%20%3A%20%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20%0AMon%20mail%20boulot%20%3A%20%0ANb%20de%20chantiers%20actifs%20%3A%20%0A%0AMerci%20%21" class="btn-primary">→ Réserver 15 min avec Grégoire</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">V-OPTIMALE<span class="accent">.BTP</span></div>
+        <div class="footer-links">
+          <a href="#problem">Problème</a>
+          <a href="#how">Comment</a>
+          <a href="#pricing">Tarifs</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-meta">
+          Fait par un constructeur, pour des constructeurs. © 2026
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('section').forEach(el => {
+      el.classList.add('reveal');
+      obs.observe(el);
+    });
+  </script>
+</body>
+</html>
