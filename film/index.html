@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<title>Crux for Construction — Film 60s</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0A0A0A; font-family: 'Outfit', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  audio { display: none; }
+  .stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+  .scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+
+  /* Grain papier BTP */
+  .grain {
+    position: absolute; inset: 0;
+    pointer-events: none; z-index: 50; opacity: 0.18; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* Hard shadow BTP */
+  .hard-shadow { box-shadow: 6px 6px 0 #0A0A0A; }
+
+  @keyframes showScene { 0%{opacity:0;visibility:visible} 0.5%{opacity:1} 99.5%{opacity:1} 100%{opacity:0;visibility:hidden} }
+
+  /* ===== SCÈNE 1 : CASCADE DE MAILS ===== */
+  .s1 { background: #FAFAF7; }
+  .mail-stack { position: absolute; bottom: -8vh; left:0; right:0; height: 80vh; pointer-events:none; }
+  .mail-card {
+    position: absolute; width: 18vw; height: 6.5vw;
+    background: #FFFFFF; border: 2px solid #0A0A0A;
+    padding: 0.7vw 1vw; opacity: 0;
+    transform: translateY(-130vh) rotate(var(--r));
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 4px 4px 0 #0A0A0A;
+  }
+  .mail-from { font-family: 'JetBrains Mono', monospace; font-size: 0.85vw; font-weight: 700; color: #0A0A0A; text-transform: uppercase; letter-spacing: 0.03em; display: flex; justify-content: space-between; align-items: center; }
+  .mail-time { font-family: 'JetBrains Mono', monospace; font-size: 0.7vw; font-weight: 400; color: #888; }
+  .mail-subject { font-family: 'Outfit', sans-serif; font-size: 0.95vw; font-weight: 500; color: #0A0A0A; line-height: 1.2; overflow: hidden; }
+  .mail-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.65vw; font-weight: 700; padding: 0.1vw 0.4vw; border-radius: 2px; }
+  .mail-tag.urgent { background: #FF6B00; color: #0A0A0A; }
+  .mail-tag.chantier { background: #C5530A; color: white; }
+  .mail-tag.moa { background: #0A0A0A; color: white; }
+  .mail-tag.info { background: #6B7280; color: white; }
+  .mail-tag.finance { background: #4A5568; color: white; }
+
+  .s1-text { position: absolute; left: 5vw; top: 6vh; color: #0A0A0A; line-height: 0.95; z-index: 10; }
+  .s1-text-1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 8vw; letter-spacing: -0.03em;
+    opacity: 0; transform: scale(1.18);
+    animation: textBang 0.35s cubic-bezier(.34,1.5,.5,1) 2.3s 1 forwards;
+  }
+  .s1-text-2 {
+    font-family: 'Outfit', sans-serif; font-weight: 500;
+    font-size: 2.8vw; line-height: 1.1;
+    opacity: 0; transform: scale(1.18);
+    animation: textBang 0.35s cubic-bezier(.34,1.5,.5,1) 3.8s 1 forwards;
+    margin-top: 0.8vw; max-width: 38vw;
+  }
+  .s1-text-2 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic; font-weight: 400; font-size: 4vw;
+    color: #FF6B00; display: inline-block; line-height: 0.9;
+  }
+  @keyframes textBang { to { opacity: 1; transform: scale(1); } }
+
+  /* ===== SCÈNE 2 : FRUSTRATION ===== */
+  .s2 { background: #0A0A0A; }
+  .clock {
+    position: absolute; right: -8vw; top: 50%;
+    width: 65vh; height: 65vh; transform: translateY(-50%);
+    opacity: 0; z-index: 1;
+  }
+  .clock-face { position: absolute; inset: 0; border: 0.8vh solid rgba(255,255,255,0.25); border-radius: 50%; }
+  .clock-hand { position: absolute; top: 50%; left: 50%; background: rgba(255,255,255,0.35); transform-origin: 0% 50%; border-radius: 4px; }
+  .clock-hand.hour { width: 22%; height: 1.2vh; transform: translateY(-50%) rotate(0deg); }
+  .clock-hand.minute { width: 32%; height: 0.8vh; transform: translateY(-50%) rotate(0deg); }
+
+  .word {
+    position: absolute; left: 5vw; right: 5vw; top: 24%;
+    font-family: 'Archivo Black', sans-serif;
+    color: #FFFFFF; line-height: 0.85; letter-spacing: -0.04em;
+    text-align: left; opacity: 0; z-index: 10;
+  }
+  .word em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic; font-weight: 400;
+  }
+  .word-1 { font-size: 13vw; }
+  .word-1 em { font-size: 18vw; display: block; line-height: 0.95; color: #FAFAF7; }
+  .word-2 { font-size: 11vw; }
+  .word-2 em { font-size: 16vw; display: block; line-height: 0.95; color: #FAFAF7; }
+  .word-3 { font-size: 9.5vw; line-height: 1.0; letter-spacing: -0.035em; top: 26%; }
+  .word-3 em { font-size: 11vw; color: #FAFAF7; }
+
+  @keyframes wordPunch { 0%{opacity:0;transform:scale(1.22)} 4%{opacity:1;transform:scale(1)} 96%{opacity:1;transform:scale(1)} 100%{opacity:0;transform:scale(1)} }
+
+  .flash { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; pointer-events: none; z-index: 200; }
+  @keyframes flashIn { 0%{opacity:0} 30%{opacity:1} 100%{opacity:0} }
+
+  @keyframes shake {
+    0%{transform:translate(0,0)} 10%{transform:translate(-7px,4px)} 22%{transform:translate(8px,-3px)}
+    34%{transform:translate(-6px,2px)} 46%{transform:translate(6px,-2px)} 58%{transform:translate(-4px,1px)}
+    70%{transform:translate(4px,-1px)} 82%{transform:translate(-2px,1px)} 100%{transform:translate(0,0)}
+  }
+  @keyframes spinHour { from {transform:translateY(-50%) rotate(0deg)} to {transform:translateY(-50%) rotate(360deg)} }
+  @keyframes spinMin { from {transform:translateY(-50%) rotate(0deg)} to {transform:translateY(-50%) rotate(360deg)} }
+
+  /* ===== SCÈNE 3 : LOGO BASCULE ===== */
+  .s3 { background: #FAFAF7; }
+  .s3-logo { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); display: flex; align-items: center; gap: 1.6vw; }
+  .s3-puzzle { width: 6vw; height: 6vw; color: #FF6B00; opacity: 0; transform: rotate(-90deg) scale(0.4); }
+  .s3-text {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 7vw; color: #0A0A0A;
+    letter-spacing: -0.03em; line-height: 1;
+    opacity: 0; transform: translateX(-40px) scale(0.92);
+  }
+  .s3-text em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic; font-weight: 400;
+    color: #FF6B00; font-size: 7.2vw;
+  }
+  @keyframes puzzleSnap { 0%{opacity:0;transform:rotate(-90deg) scale(0.4)} 60%{opacity:1;transform:rotate(12deg) scale(1.18)} 80%{transform:rotate(-4deg) scale(0.94)} 100%{opacity:1;transform:rotate(0deg) scale(1)} }
+  @keyframes textSnap { to { opacity: 1; transform: translateX(0) scale(1); } }
+
+  /* ===== SCÈNE 4 : PROMESSE ===== */
+  .s4 { background: #FAFAF7; }
+  .s4-block { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-55%); text-align: center; line-height: 0.85; }
+  .s4-line { opacity: 0; transform: scale(1.18); }
+  .s4-l1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 9vw; color: #0A0A0A; letter-spacing: -0.03em;
+  }
+  .s4-l2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 9vw; color: #0A0A0A; letter-spacing: -0.03em;
+  }
+  .s4-l3 { line-height: 0.9; margin-top: -0.5vw; transform: scale(1.3); }
+  .s4-l3 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic; font-weight: 400;
+    font-size: 13vw; color: #FF6B00;
+  }
+  @keyframes lineBang { to { opacity: 1; transform: scale(1); } }
+
+  /* ===== SCÈNES 5 : MOCKUPS ===== */
+  .s5video { background: #FAFAF7; }
+
+  /* Mockup Outlook (5a — digest matinal) */
+  .outlook-frame {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-58%) rotate(-1.5deg);
+    width: 48vw; max-width: 820px;
+    aspect-ratio: 16 / 10;
+    background: #FFFFFF;
+    border: 3px solid #0A0A0A;
+    box-shadow: 12px 12px 0 #0A0A0A;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    opacity: 0;
+  }
+  .outlook-topbar {
+    background: #0A0A0A; color: white;
+    padding: 0.4vw 1vw;
+    display: flex; align-items: center; gap: 0.6vw;
+    font-family: 'Outfit', sans-serif; font-size: 0.9vw; font-weight: 600;
+  }
+  .outlook-dot { width: 0.7vw; height: 0.7vw; border-radius: 50%; background: rgba(255,255,255,0.35); }
+  .outlook-content { flex: 1; padding: 1.5vw; display: flex; flex-direction: column; gap: 0.8vw; }
+  .outlook-mail-header {
+    font-family: 'Archivo Black', sans-serif; font-size: 1.8vw; color: #0A0A0A;
+    line-height: 1; letter-spacing: -0.02em;
+  }
+  .outlook-mail-meta {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7vw;
+    color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .outlook-section-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75vw;
+    color: #FF6B00; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    margin-top: 0.4vw;
+  }
+  .outlook-mail-line {
+    display: flex; align-items: center; gap: 0.5vw;
+    font-family: 'Outfit', sans-serif; font-size: 0.95vw; color: #0A0A0A;
+    padding: 0.3vw 0; border-bottom: 1px solid #F1F5F9;
+  }
+  .outlook-mail-line .badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.65vw; font-weight: 700;
+    padding: 0.1vw 0.4vw; border-radius: 2px; text-transform: uppercase; flex-shrink: 0;
+  }
+  .badge-urgent { background: #FF6B00; color: #0A0A0A; }
+  .badge-chantier { background: #C5530A; color: white; }
+  .badge-moa { background: #0A0A0A; color: white; }
+  .badge-faible { background: #9CA3AF; color: white; }
+
+  /* Mockup iPhone Telegram (5b — alerte urgente) */
+  .iphone-frame {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-58%) rotate(2deg);
+    width: 16vw; max-width: 310px;
+    aspect-ratio: 9 / 18;
+    background: #1c1c1e;
+    border: 3px solid #0A0A0A;
+    border-radius: 4vw;
+    box-shadow: 14px 14px 0 #0A0A0A;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    opacity: 0;
+    padding: 1.2vw 0.8vw;
+  }
+  .iphone-status {
+    color: white; font-family: 'JetBrains Mono', monospace; font-size: 0.75vw;
+    display: flex; justify-content: space-between; padding: 0 0.8vw 0.8vw 0.8vw;
+  }
+  .telegram-notif {
+    background: rgba(70,75,85,0.95); backdrop-filter: blur(12px);
+    border-radius: 1.4vw; padding: 0.9vw; margin: 0.4vw 0.4vw;
+    transform: translateY(-200px); opacity: 0;
+  }
+  .telegram-header {
+    display: flex; align-items: center; gap: 0.5vw;
+    font-family: 'Outfit', sans-serif; color: rgba(255,255,255,0.7);
+    font-size: 0.65vw; text-transform: uppercase; letter-spacing: 0.05em;
+    margin-bottom: 0.4vw;
+  }
+  .telegram-icon { width: 1.2vw; height: 1.2vw; background: #2AABEE; border-radius: 0.3vw; }
+  .telegram-title {
+    color: white; font-family: 'Outfit', sans-serif; font-weight: 700;
+    font-size: 0.95vw; margin-bottom: 0.3vw;
+  }
+  .telegram-body {
+    color: rgba(255,255,255,0.92); font-family: 'Outfit', sans-serif; font-size: 0.8vw;
+    line-height: 1.4;
+  }
+  .telegram-body .urgent-line { color: #FF6B00; font-weight: 700; }
+  @keyframes notifSlide { to { transform: translateY(0); opacity: 1; } }
+
+  /* Mockup brouillon Telegram (5d — clic ✅ Envoyer) */
+  .iphone-frame-2 {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-58%) rotate(-1.5deg);
+    width: 16vw; max-width: 310px;
+    aspect-ratio: 9 / 18;
+    background: #FFFFFF;
+    border: 3px solid #0A0A0A;
+    border-radius: 4vw;
+    box-shadow: 14px 14px 0 #0A0A0A;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    opacity: 0;
+    padding: 1.2vw 0.8vw;
+  }
+  .iphone-status-light { color: #0A0A0A; }
+  .telegram-chat {
+    background: #efeae2; flex: 1;
+    padding: 0.8vw; display: flex; flex-direction: column; gap: 0.6vw;
+    border-radius: 1vw;
+  }
+  .telegram-msg {
+    background: white; padding: 0.8vw; border-radius: 1vw 1vw 1vw 0.2vw;
+    max-width: 90%; box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+  }
+  .telegram-msg-title {
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85vw; color: #0A0A0A;
+    margin-bottom: 0.3vw;
+  }
+  .telegram-msg-body {
+    font-family: 'Outfit', sans-serif; font-size: 0.7vw; color: #0A0A0A; line-height: 1.4;
+  }
+  .telegram-btn {
+    background: #FF6B00; color: #0A0A0A;
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.95vw;
+    padding: 0.6vw; border-radius: 0.6vw; text-align: center;
+    margin-top: 0.5vw;
+    transform: scale(1); transition: transform 0.2s;
+  }
+  .telegram-btn.click { animation: btnClick 0.4s ease-out 1 forwards; }
+  @keyframes btnClick { 0%{transform:scale(1)} 30%{transform:scale(0.9);background:#C5530A} 100%{transform:scale(1)} }
+  .telegram-msg-edited {
+    background: #FF6B00; padding: 0.6vw; border-radius: 1vw; margin-top: 0.4vw;
+    opacity: 0; transform: translateY(10px);
+    font-family: 'Outfit', sans-serif; font-size: 0.75vw; color: #0A0A0A; font-weight: 700;
+    text-align: center;
+  }
+  @keyframes msgEdited { to { opacity: 1; transform: translateY(0); } }
+
+  .video-legend {
+    position: absolute; top: 82%; left: 0; right: 0;
+    font-family: 'Archivo Black', sans-serif; font-size: 4.5vw; color: #0A0A0A;
+    letter-spacing: -0.025em; line-height: 1;
+    opacity: 0; transform: translateY(20px);
+    text-align: center;
+    z-index: 20;
+  }
+  .video-legend em {
+    font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400;
+    font-size: 5.2vw; color: #FF6B00;
+  }
+  @keyframes legendIn { to { opacity: 1; transform: translateY(0); } }
+  @keyframes frameIn { to { opacity: 1; } }
+
+  /* ===== SCÈNE 5c : MÉTRIQUES AGENT ===== */
+  .s5c { background: #FAFAF7; }
+  .metrics-card {
+    position: absolute; top: 50%; left: 50%; width: 52vw;
+    transform: translate(-50%,-58%) rotate(-1.5deg);
+    background: #FFFFFF; border: 3px solid #0A0A0A;
+    padding: 2.4vw 2.8vw;
+    box-shadow: 12px 12px 0 #0A0A0A;
+    opacity: 0;
+  }
+  .metrics-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.8vw; padding-bottom: 0.9vw; border-bottom: 2px solid #0A0A0A;
+  }
+  .metrics-label {
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.8vw;
+    color: #FF6B00; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .metrics-identity {
+    font-family: 'Archivo Black', sans-serif; font-size: 1.5vw; color: #0A0A0A;
+    letter-spacing: -0.02em;
+  }
+  .metric-row {
+    display: grid; grid-template-columns: 2vw 10vw 1fr auto;
+    align-items: center; gap: 0.9vw; padding: 0.5vw 0;
+  }
+  .metric-icon {
+    width: 2vw; height: 2vw; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1vw;
+  }
+  .metric-icon.mail { background: #0A0A0A; }
+  .metric-icon.urgent { background: #FF6B00; }
+  .metric-icon.draft { background: #C5530A; }
+  .metric-icon.time { background: #FF6B00; }
+  .metric-name { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.05vw; color: #0A0A0A; }
+  .metric-bar-track {
+    height: 0.9vw; background: #F1F5F9; border-radius: 0;
+    position: relative; overflow: visible;
+    border: 1.5px solid #0A0A0A;
+  }
+  .metric-bar-fill {
+    height: 100%; width: 0%;
+    transition: width 0.8s cubic-bezier(.22,.61,.36,1);
+  }
+  .metric-bar-fill.mail { background: #0A0A0A; }
+  .metric-bar-fill.urgent { background: #FF6B00; }
+  .metric-bar-fill.draft { background: #C5530A; }
+  .metric-bar-fill.time { background: #FF6B00; }
+  .metric-value {
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1vw;
+    color: #0A0A0A; text-align: right; font-variant-numeric: tabular-nums;
+    opacity: 0;
+  }
+  .metric-gap {
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.95vw;
+    text-align: center; padding: 0.3vw 0; border-radius: 2px;
+    opacity: 0; transform: scale(1.3); border: 1.5px solid;
+  }
+  .metric-gap.pos { color: #0A0A0A; background: #FF6B00; border-color: #0A0A0A; }
+  .metric-gap.neg { color: #FAFAF7; background: #0A0A0A; border-color: #0A0A0A; }
+  .metric-legend {
+    position: absolute; bottom: 8vh; left: 50%; transform: translateX(-50%);
+    font-family: 'Archivo Black', sans-serif; font-size: 2.6vw; color: #0A0A0A;
+    text-align: center; letter-spacing: -0.025em; opacity: 0;
+  }
+  .metric-legend em {
+    font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400;
+    color: #FF6B00; font-size: 3vw;
+  }
+  @keyframes metricsCardIn { 0%{opacity:0;transform:translate(-40%,-58%) rotate(-1.5deg)} 100%{opacity:1;transform:translate(-50%,-58%) rotate(-1.5deg)} }
+  @keyframes valueIn { to { opacity: 1; } }
+  @keyframes gapIn { to { opacity: 1; transform: scale(1); } }
+
+  /* ===== SCÈNE 6 : PREUVE ===== */
+  .s6 {
+    background: linear-gradient(135deg, #8B3E00 0%, #FF6B00 50%, #8B3E00 100%);
+    background-size: 200% 200%;
+    background-position: 0% 0%;
+  }
+  .proof-1 {
+    position: absolute; top: 50%; left: 50%;
+    font-family: 'Archivo Black', sans-serif; font-size: 6.8vw;
+    color: #FFFFFF; letter-spacing: -0.03em;
+    line-height: 0.96; max-width: 84vw; text-align: center;
+    opacity: 0; transform: translate(-50%,-50%) scale(0.5);
+  }
+  .proof-2 {
+    position: absolute; top: 50%; left: 50%;
+    text-align: center; font-family: 'Archivo Black', sans-serif;
+    font-size: 9vw; color: #FFFFFF; letter-spacing: -0.04em;
+    line-height: 0.95; max-width: 90vw;
+    opacity: 0; transform: translate(-50%,60%);
+  }
+  .proof-2 em {
+    font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400;
+    font-size: 11vw; display: block; margin-top: 0.3vw;
+  }
+  @keyframes proof1 {
+    0%{opacity:0;transform:translate(-50%,-50%) scale(0.5)}
+    12%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+    85%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+    100%{opacity:0;transform:translate(-50%,-160%) scale(1)}
+  }
+  @keyframes proof2 {
+    0%{opacity:0;transform:translate(-50%,60%)}
+    10%{opacity:1;transform:translate(-50%,-50%)}
+    92%{opacity:1;transform:translate(-50%,-50%)}
+    100%{opacity:0;transform:translate(-50%,-50%)}
+  }
+  @keyframes gradMove { to { background-position: 100% 100%; } }
+
+  /* ===== SCÈNE 7 : PACK-SHOT ===== */
+  .s7 { background: #FAFAF7; }
+  .packshot {
+    position: absolute; top: 38%; left: 50%; transform: translate(-50%,-50%);
+    display: flex; align-items: center; gap: 1.8vw;
+  }
+  .ps-puzzle { width: 9vw; height: 9vw; color: #FF6B00; opacity: 0; transform: rotate(-90deg) scale(0.4); }
+  .ps-text {
+    font-family: 'Archivo Black', sans-serif; font-size: 9vw;
+    color: #0A0A0A; letter-spacing: -0.03em; line-height: 1;
+    opacity: 0; transform: translateX(-50px) scale(0.92);
+  }
+  .ps-text em {
+    font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400;
+    color: #FF6B00; font-size: 9.5vw;
+  }
+  .ps-claim {
+    position: absolute; top: 58%; left: 50%;
+    font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 2.2vw;
+    color: #0A0A0A; letter-spacing: -0.015em; text-align: center;
+    opacity: 0; transform: translate(-50%,20px);
+    max-width: 80vw;
+  }
+  .ps-claim em {
+    font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400;
+    color: #FF6B00; font-size: 2.6vw;
+  }
+  .ps-price {
+    position: absolute; top: 70%; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace; font-size: 1.3vw;
+    color: #0A0A0A; opacity: 0;
+    padding: 0.6vw 1.4vw;
+    background: #FF6B00; color: white;
+    border: 2px solid #0A0A0A;
+    font-weight: 700;
+  }
+  .ps-url {
+    position: absolute; bottom: 7vh; left: 50%; transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 1.3vw;
+    color: #6B7280; letter-spacing: 0.02em; opacity: 0;
+  }
+  .ps-edition {
+    position: absolute; top: 49%; left: 50%; transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.1vw;
+    color: #FF6B00; letter-spacing: 0.28em; text-transform: uppercase;
+    opacity: 0;
+  }
+  @keyframes psClaim { to { opacity: 1; transform: translate(-50%,0); } }
+  @keyframes psPrice { to { opacity: 1; } }
+  @keyframes psUrl { to { opacity: 1; } }
+
+  /* ===== KICK FLASH (start) ===== */
+  .kick { position: absolute; inset: 0; background: #FFFFFF; pointer-events: none; z-index: 300; }
+  @keyframes kickFlash { 0%{opacity:1} 100%{opacity:0} }
+
+  /* ===== CONTROLS ===== */
+  .start-overlay {
+    position: fixed; inset: 0; background: #0A0A0A;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 9999; cursor: pointer; gap: 1.5vw;
+  }
+  .start-title {
+    font-family: 'Archivo Black', sans-serif; font-size: 4vw; color: #FAFAF7;
+    letter-spacing: -0.03em;
+  }
+  .start-title em {
+    font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400;
+    color: #FF6B00;
+  }
+  .start-cta {
+    background: #FF6B00; color: #0A0A0A;
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.2vw;
+    padding: 1vw 2vw; border: 3px solid #FAFAF7; cursor: pointer;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .start-cta:hover { background: #FAFAF7; color: #0A0A0A; border-color: #FF6B00; }
+  .start-meta {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.9vw; color: #6B7280;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  .replay {
+    position: fixed; bottom: 24px; right: 24px;
+    background: #FF6B00; color: #0A0A0A; border: 2px solid #0A0A0A;
+    padding: 10px 18px;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700;
+    cursor: pointer; z-index: 1000;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    box-shadow: 4px 4px 0 #0A0A0A;
+  }
+  .timer {
+    position: fixed; bottom: 24px; left: 24px;
+    background: #0A0A0A; color: #FAFAF7;
+    padding: 8px 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+    font-variant-numeric: tabular-nums; z-index: 1000;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== PAUSE / SON ===== */
+  .controls {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 10px; z-index: 1000;
+  }
+  .ctrl-btn {
+    background: #FAFAF7; color: #0A0A0A; border: 2px solid #0A0A0A;
+    padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700;
+    cursor: pointer; letter-spacing: 0.05em; text-transform: uppercase;
+    box-shadow: 4px 4px 0 #0A0A0A;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .ctrl-btn:hover { background: #FF6B00; }
+  .ctrl-btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 #0A0A0A; }
+
+  /* Quand le film est en pause : on fige toutes les animations CSS */
+  .stage.paused, .stage.paused *, .stage.paused *::before, .stage.paused *::after {
+    animation-play-state: paused !important;
+  }
+
+  /* ===== TIMING ANIMATIONS : 60s ===== */
+  .s1 { animation: showScene 6s linear 0s 1 forwards; }
+  .s2 { animation: showScene 6s linear 6s 1 forwards; }
+  .s3 { animation: showScene 2s linear 12s 1 forwards; }
+  .s4 { animation: showScene 6s linear 14s 1 forwards; }
+  .s5a { animation: showScene 6s linear 20s 1 forwards; }
+  .s5b { animation: showScene 6s linear 26s 1 forwards; }
+  .s5c { animation: showScene 6s linear 32s 1 forwards; }
+  .s5d { animation: showScene 6s linear 38s 1 forwards; }
+  .s6 { animation: showScene 8s linear 44s 1 forwards, gradMove 8s ease-in-out 44s 1 forwards; }
+  .s7 { animation: showScene 8s linear 52s 1 forwards; }
+
+  .kick { animation: kickFlash 0.35s ease-out 0s 1 forwards; }
+  .stage { animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) 10.3s 1; }
+
+  /* Mails scène 1 — 18 mails BTP qui tombent */
+  .mail-card:nth-child(1)  { --r: -12deg; left: 44vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 0.25s 1 forwards; }
+  .mail-card:nth-child(2)  { --r: 8deg;   left: 50vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 0.32s 1 forwards; }
+  .mail-card:nth-child(3)  { --r: -5deg;  left: 56vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 0.39s 1 forwards; }
+  .mail-card:nth-child(4)  { --r: 11deg;  left: 62vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 0.46s 1 forwards; }
+  .mail-card:nth-child(5)  { --r: -9deg;  left: 68vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 0.53s 1 forwards; }
+  .mail-card:nth-child(6)  { --r: 3deg;   left: 74vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 0.6s  1 forwards; }
+  .mail-card:nth-child(7)  { --r: 14deg;  left: 80vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 0.67s 1 forwards; }
+  .mail-card:nth-child(8)  { --r: -7deg;  left: 46vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 0.74s 1 forwards; }
+  .mail-card:nth-child(9)  { --r: 9deg;   left: 52vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 0.81s 1 forwards; }
+  .mail-card:nth-child(10) { --r: -11deg; left: 58vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 0.88s 1 forwards; }
+  .mail-card:nth-child(11) { --r: 6deg;   left: 64vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 0.95s 1 forwards; }
+  .mail-card:nth-child(12) { --r: -4deg;  left: 70vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 1.02s 1 forwards; }
+  .mail-card:nth-child(13) { --r: 13deg;  left: 76vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 1.09s 1 forwards; }
+  .mail-card:nth-child(14) { --r: -10deg; left: 48vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 1.16s 1 forwards; }
+  .mail-card:nth-child(15) { --r: 7deg;   left: 54vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 1.23s 1 forwards; }
+  .mail-card:nth-child(16) { --r: -14deg; left: 60vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 1.3s  1 forwards; }
+  .mail-card:nth-child(17) { --r: 11deg;  left: 66vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 1.37s 1 forwards; }
+  .mail-card:nth-child(18) { --r: -6deg;  left: 72vw; animation: drop 0.7s cubic-bezier(.34,.8,.4,1) 1.44s 1 forwards; }
+
+  @keyframes drop {
+    0%   { opacity: 0; transform: translateY(-130vh) rotate(var(--r)); }
+    60%  { opacity: 1; transform: translateY(10vh) rotate(var(--r)); }
+    72%  { transform: translateY(2vh) rotate(var(--r)); }
+    82%  { transform: translateY(7vh) rotate(var(--r)); }
+    91%  { transform: translateY(4vh) rotate(var(--r)); }
+    100% { opacity: 1; transform: translateY(5vh) rotate(var(--r)); }
+  }
+
+  /* Scène 2 — horloge + mots frustration */
+  .clock { animation: fadeIn 0.8s cubic-bezier(.22,.61,.36,1) 6.4s 1 forwards; }
+  .clock-hand.hour { animation: spinHour 4s linear 6.4s infinite; }
+  .clock-hand.minute { animation: spinMin 1.2s linear 6.4s infinite; }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .word-1 { animation: wordPunch 1.2s linear 7.5s 1 forwards; }
+  .word-2 { animation: wordPunch 1.2s linear 8.9s 1 forwards; }
+  .word-3 { animation: wordPunch 1.7s linear 10.3s 1 forwards; }
+  .flash-1 { animation: flashIn 0.18s linear 8.72s 1 forwards; }
+  .flash-2 { animation: flashIn 0.18s linear 10.12s 1 forwards; }
+
+  /* Scène 3 — logo bascule */
+  .s3-puzzle { animation: puzzleSnap 0.5s cubic-bezier(.34,1.56,.6,1) 12.5s 1 forwards; }
+  .s3-text { animation: textSnap 0.35s cubic-bezier(.34,1.5,.5,1) 12.75s 1 forwards; }
+
+  /* Scène 4 — promesse 3 lignes */
+  .s4-l1 { animation: lineBang 0.3s cubic-bezier(.34,1.4,.5,1) 14.3s 1 forwards; }
+  .s4-l2 { animation: lineBang 0.3s cubic-bezier(.34,1.4,.5,1) 14.7s 1 forwards; }
+  .s4-l3 { animation: lineBang 0.4s cubic-bezier(.34,1.6,.5,1) 15.15s 1 forwards; }
+
+  /* Scène 5a — digest matinal Outlook */
+  .s5a .outlook-frame { animation: frameIn 0.5s ease-out 20.2s 1 forwards; }
+  .s5a .video-legend { animation: legendIn 0.45s cubic-bezier(.34,1.4,.5,1) 21.5s 1 forwards; }
+
+  /* Scène 5b — alerte Telegram */
+  .s5b .iphone-frame { animation: frameIn 0.5s ease-out 26.2s 1 forwards; }
+  .s5b .telegram-notif { animation: notifSlide 0.5s cubic-bezier(.34,1.4,.5,1) 26.6s 1 forwards; }
+  .s5b .video-legend { animation: legendIn 0.45s cubic-bezier(.34,1.4,.5,1) 27.5s 1 forwards; }
+
+  /* Scène 5c — métriques */
+  .s5c .metrics-card { animation: metricsCardIn 0.6s cubic-bezier(.34,1.4,.5,1) 32.2s 1 forwards; }
+  .s5c .metric-bar-fill.f1 { transition-delay: 32.9s; }
+  .s5c .metric-bar-fill.f2 { transition-delay: 33.1s; }
+  .s5c .metric-bar-fill.f3 { transition-delay: 33.3s; }
+  .s5c .metric-bar-fill.f4 { transition-delay: 33.5s; }
+  .s5c .metric-value.v1 { animation: valueIn 0.3s ease-out 33.7s 1 forwards; }
+  .s5c .metric-value.v2 { animation: valueIn 0.3s ease-out 33.9s 1 forwards; }
+  .s5c .metric-value.v3 { animation: valueIn 0.3s ease-out 34.1s 1 forwards; }
+  .s5c .metric-value.v4 { animation: valueIn 0.3s ease-out 34.3s 1 forwards; }
+  .s5c .metric-gap.g1 { animation: gapIn 0.4s cubic-bezier(.34,1.6,.5,1) 34.4s 1 forwards; }
+  .s5c .metric-gap.g2 { animation: gapIn 0.4s cubic-bezier(.34,1.6,.5,1) 34.6s 1 forwards; }
+  .s5c .metric-gap.g3 { animation: gapIn 0.4s cubic-bezier(.34,1.6,.5,1) 34.8s 1 forwards; }
+  .s5c .metric-gap.g4 { animation: gapIn 0.4s cubic-bezier(.34,1.6,.5,1) 35s 1 forwards; }
+  .s5c .metric-legend { animation: legendIn 0.45s cubic-bezier(.34,1.4,.5,1) 35.5s 1 forwards; }
+
+  /* Scène 5d — brouillon envoyé */
+  .s5d .iphone-frame-2 { animation: frameIn 0.5s ease-out 38.2s 1 forwards; }
+  .s5d .telegram-btn.click { animation: btnClick 0.5s ease-out 39.8s 1 forwards; }
+  .s5d .telegram-msg-edited { animation: msgEdited 0.5s ease-out 40.4s 1 forwards; }
+  .s5d .video-legend { animation: legendIn 0.45s cubic-bezier(.34,1.4,.5,1) 41.2s 1 forwards; }
+
+  /* Scène 6 — preuve gradient */
+  .s6 .proof-1 { animation: proof1 4s ease-out 44.3s 1 forwards; }
+  .s6 .proof-2 { animation: proof2 4s ease-out 48.3s 1 forwards; }
+
+  /* Scène 7 — pack-shot final */
+  .s7 .ps-puzzle { animation: puzzleSnap 0.5s cubic-bezier(.34,1.56,.6,1) 52.4s 1 forwards; }
+  .s7 .ps-text { animation: textSnap 0.4s cubic-bezier(.34,1.5,.5,1) 52.7s 1 forwards; }
+  .s7 .ps-edition { animation: psUrl 0.4s ease-out 53.1s 1 forwards; }
+  .s7 .ps-claim { animation: psClaim 0.5s cubic-bezier(.34,1.5,.5,1) 53.4s 1 forwards; }
+  .s7 .ps-price { animation: psPrice 0.4s cubic-bezier(.34,1.5,.5,1) 54.2s 1 forwards; }
+  .s7 .ps-url { animation: psUrl 0.4s ease-out 54.8s 1 forwards; }
+</style>
+</head>
+<body>
+
+<!-- Overlay de démarrage (click to play) -->
+<div class="start-overlay" id="startOverlay">
+  <div class="start-meta">FILM PROMO · 60 SECONDES</div>
+  <div class="start-title">Crux<em> for Construction</em></div>
+  <button class="start-cta">▶ LANCER LE FILM</button>
+  <div class="start-meta">Cliquez n'importe où</div>
+</div>
+
+<!-- Musique : Brain Implant (Cyberpunk Sci-Fi Trailer Action Intro) — 48.64s, drop majeur à 26.31s -->
+<audio id="bgAudio" src="bgm.mp3" preload="auto"></audio>
+
+<div class="stage" id="stage">
+  <!-- Flash kick d'ouverture -->
+  <div class="kick"></div>
+
+  <!-- ========== SCÈNE 1 : CASCADE DE MAILS ========== -->
+  <div class="scene s1">
+    <div class="mail-stack">
+      <!-- 18 mails BTP réalistes qui tombent -->
+      <div class="mail-card">
+        <div class="mail-from"><span>MOA Dubois</span><span class="mail-time">08:12</span></div>
+        <div class="mail-subject">RE: avenant n°3 chantier Marseille</div>
+        <span class="mail-tag urgent">URGENT</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Sous-trait BTP+</span><span class="mail-time">08:14</span></div>
+        <div class="mail-subject">Décalage livraison parpaing J+3</div>
+        <span class="mail-tag chantier">CHANTIER</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Architecte</span><span class="mail-time">08:21</span></div>
+        <div class="mail-subject">Plans révisés v4 - validation requise</div>
+        <span class="mail-tag moa">MOE</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Compta interne</span><span class="mail-time">08:23</span></div>
+        <div class="mail-subject">Situation 12 à valider avant 17h</div>
+        <span class="mail-tag finance">FINANCE</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>SPS</span><span class="mail-time">08:34</span></div>
+        <div class="mail-subject">Constat sécurité chantier Toulon</div>
+        <span class="mail-tag urgent">QHSE</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Promoteur Sud</span><span class="mail-time">08:42</span></div>
+        <div class="mail-subject">Réunion hebdo mardi 14h - ODJ</div>
+        <span class="mail-tag moa">MOA</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Newsletter Batiweb</span><span class="mail-time">08:45</span></div>
+        <div class="mail-subject">Les tendances RT2025 du moment</div>
+        <span class="mail-tag faible">FAIBLE</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Conducteur travx</span><span class="mail-time">08:51</span></div>
+        <div class="mail-subject">CR visite chantier Antibes lot 3</div>
+        <span class="mail-tag chantier">CHANTIER</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Bureau études</span><span class="mail-time">08:55</span></div>
+        <div class="mail-subject">Note de calcul charpente livrée</div>
+        <span class="mail-tag moa">MOE</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Banque pro</span><span class="mail-time">09:02</span></div>
+        <div class="mail-subject">Caution bancaire chantier validée</div>
+        <span class="mail-tag finance">FINANCE</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Sous-trait élec</span><span class="mail-time">09:07</span></div>
+        <div class="mail-subject">Devis modif tableau 3ème étage</div>
+        <span class="mail-tag chantier">SOUS-TRT</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Pub fournisseur</span><span class="mail-time">09:11</span></div>
+        <div class="mail-subject">PROMO -30% béton fibré ce mois-ci</div>
+        <span class="mail-tag faible">PUB</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Coordinateur SPS</span><span class="mail-time">09:14</span></div>
+        <div class="mail-subject">PPSPS à mettre à jour avant lundi</div>
+        <span class="mail-tag urgent">QHSE</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Promoteur Nord</span><span class="mail-time">09:18</span></div>
+        <div class="mail-subject">Demande de DPGF lots 4-5-6</div>
+        <span class="mail-tag moa">MOA</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Service compta</span><span class="mail-time">09:22</span></div>
+        <div class="mail-subject">Facture proforma Marignane à signer</div>
+        <span class="mail-tag finance">FINANCE</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Sous-trait peint</span><span class="mail-time">09:26</span></div>
+        <div class="mail-subject">Confirme présence chantier mercredi</div>
+        <span class="mail-tag chantier">SOUS-TRT</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>RH Cabinet</span><span class="mail-time">09:31</span></div>
+        <div class="mail-subject">Visite médicale équipe à programmer</div>
+        <span class="mail-tag faible">INFO</span>
+      </div>
+      <div class="mail-card">
+        <div class="mail-from"><span>Bailleur social</span><span class="mail-time">09:35</span></div>
+        <div class="mail-subject">URGENT - levée réserves Toulon</div>
+        <span class="mail-tag urgent">URGENT</span>
+      </div>
+    </div>
+
+    <div class="s1-text">
+      <div class="s1-text-1">LUNDI.<br>8H47.</div>
+      <div class="s1-text-2">127 mails.<br>3 que vous deviez <em>vraiment</em> lire.<br>Bonne chasse.</div>
+    </div>
+
+    <div class="grain"></div>
+  </div>
+
+  <!-- ========== SCÈNE 2 : FRUSTRATION ROUGE ========== -->
+  <div class="scene s2">
+    <div class="clock">
+      <div class="clock-face"></div>
+      <div class="clock-hand hour"></div>
+      <div class="clock-hand minute"></div>
+    </div>
+
+    <div class="word word-1">3 heures<br><em>perdues.</em></div>
+    <div class="word word-2">127 mails<br><em>survolés.</em></div>
+    <div class="word word-3">Et l'avenant<br>à 47 000€<br><em>oublié.</em></div>
+
+    <div class="flash flash-1"></div>
+    <div class="flash flash-2"></div>
+
+    <div class="grain"></div>
+  </div>
+
+  <!-- ========== SCÈNE 3 : LOGO BASCULE ========== -->
+  <div class="scene s3">
+    <div class="s3-logo">
+      <svg class="s3-puzzle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="14" width="52" height="38" rx="5"/>
+        <path d="M9 19 L32 36 L55 19"/>
+        <path d="M36 33 L28 44 L32 44 L30 50 L40 39 L34 39 Z" fill="currentColor" stroke="none"/>
+      </svg>
+      <div class="s3-text">Crux</div>
+    </div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ========== SCÈNE 4 : PROMESSE ========== -->
+  <div class="scene s4">
+    <div class="s4-block">
+      <div class="s4-line s4-l1">9H.</div>
+      <div class="s4-line s4-l2">Tout est trié.</div>
+      <div class="s4-line s4-l3"><em>Sans vous.</em></div>
+    </div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ========== SCÈNE 5a : DIGEST MATINAL OUTLOOK ========== -->
+  <div class="scene s5video s5a">
+    <div class="outlook-frame">
+      <div class="outlook-topbar">
+        <div class="outlook-dot"></div><div class="outlook-dot"></div><div class="outlook-dot"></div>
+        <span style="margin-left: 0.6vw;">Outlook — Boîte de réception</span>
+      </div>
+      <div class="outlook-content">
+        <div class="outlook-mail-header">🎯 Brief Crux — Lundi 9h</div>
+        <div class="outlook-mail-meta">DE : Crux · 9:00 · 127 mails analysés</div>
+        <div class="outlook-section-title">À traiter d'abord</div>
+        <div class="outlook-mail-line"><span class="badge badge-urgent">URGENT</span><span>Bailleur social — levée réserves Toulon</span></div>
+        <div class="outlook-mail-line"><span class="badge badge-urgent">QHSE</span><span>SPS — constat sécurité chantier</span></div>
+        <div class="outlook-mail-line"><span class="badge badge-moa">MOA</span><span>Promoteur Nord — demande de DPGF</span></div>
+        <div class="outlook-section-title">Brouillons prêts (10)</div>
+        <div class="outlook-mail-line"><span class="badge badge-moa">MOA</span><span>RE: avenant n°3 — réponse préparée ✓</span></div>
+      </div>
+    </div>
+    <div class="video-legend">À 9h, votre brief. <em>Sans rien faire.</em></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ========== SCÈNE 5b : ALERTE TELEGRAM ========== -->
+  <div class="scene s5video s5b">
+    <div class="iphone-frame">
+      <div class="iphone-status"><span>9:47</span><span>● ● ●</span></div>
+      <div class="telegram-notif">
+        <div class="telegram-header">
+          <div class="telegram-icon"></div>
+          <span>Crux · maintenant</span>
+        </div>
+        <div class="telegram-title">🚨 URGENT — Chantier Marseille</div>
+        <div class="telegram-body">
+          <span class="urgent-line">MOA Dubois</span> demande validation avenant n°3 avant 14h.
+          <br>Montant : 47k€ HT. Brouillon prêt à envoyer.
+        </div>
+      </div>
+    </div>
+    <div class="video-legend">À chaque urgence, <em>un ping.</em></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ========== SCÈNE 5c : MÉTRIQUES AGENT ========== -->
+  <div class="scene s5c">
+    <div class="metrics-card">
+      <div class="metrics-header">
+        <div class="metrics-label">▲ DASHBOARD AGENT — LUNDI</div>
+        <div class="metrics-identity">Performance jour</div>
+      </div>
+
+      <div class="metric-row">
+        <div class="metric-icon mail">📧</div>
+        <div class="metric-name">Mails analysés</div>
+        <div class="metric-bar-track">
+          <div class="metric-bar-fill mail f1" style="width: 94%;"></div>
+        </div>
+        <div class="metric-value v1">127</div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-icon urgent">🚨</div>
+        <div class="metric-name">Urgents détectés</div>
+        <div class="metric-bar-track">
+          <div class="metric-bar-fill urgent f2" style="width: 58%;"></div>
+        </div>
+        <div class="metric-value v2">3</div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-icon draft">✍️</div>
+        <div class="metric-name">Brouillons prêts</div>
+        <div class="metric-bar-track">
+          <div class="metric-bar-fill draft f3" style="width: 76%;"></div>
+        </div>
+        <div class="metric-value v3">10</div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-icon time">⏱️</div>
+        <div class="metric-name">Temps gagné</div>
+        <div class="metric-bar-track">
+          <div class="metric-bar-fill time f4" style="width: 100%;"></div>
+        </div>
+        <div class="metric-value v4">2h40</div>
+      </div>
+    </div>
+    <div class="metric-legend">L'agent qui <em>tient ses chiffres.</em></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ========== SCÈNE 5d : BROUILLON ENVOYÉ ========== -->
+  <div class="scene s5video s5d">
+    <div class="iphone-frame-2">
+      <div class="iphone-status iphone-status-light"><span>9:48</span><span>● ● ●</span></div>
+      <div class="telegram-chat">
+        <div class="telegram-msg">
+          <div class="telegram-msg-title">✍️ Brouillon prêt — MOA Dubois</div>
+          <div class="telegram-msg-body">Objet : RE: avenant n°3 chantier Marseille — Bonjour M. Dubois, je valide votre demande sous réserve...</div>
+          <div class="telegram-btn click">✅ ENVOYER LE BROUILLON</div>
+          <div class="telegram-msg-edited">✓ Brouillon envoyé à 9h48</div>
+        </div>
+      </div>
+    </div>
+    <div class="video-legend">Un clic. <em>Envoyé.</em></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ========== SCÈNE 6 : PREUVE ========== -->
+  <div class="scene s6">
+    <div class="proof-1">PENDANT QUE VOUS ÉTIEZ SUR CHANTIER.</div>
+    <div class="proof-2">Tout est trié,<br><em>prêt à valider.</em></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ========== SCÈNE 7 : PACK-SHOT FINAL ========== -->
+  <div class="scene s7">
+    <div class="packshot">
+      <svg class="ps-puzzle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="14" width="52" height="38" rx="5"/>
+        <path d="M9 19 L32 36 L55 19"/>
+        <path d="M36 33 L28 44 L32 44 L30 50 L40 39 L34 39 Z" fill="currentColor" stroke="none"/>
+      </svg>
+      <div class="ps-text">Crux</div>
+    </div>
+    <div class="ps-edition">FOR CONSTRUCTION</div>
+    <div class="ps-claim">Vos réponses, prêtes <em>avant vous.</em></div>
+    <div class="ps-price">89€/MOIS · BÊTA EARLY ADOPTER · 14 JOURS D'ESSAI</div>
+    <div class="ps-url">→ crux.build</div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Timer -->
+  <div class="timer" id="timer">0.0s</div>
+  <!-- Contrôles lecture (cachés au démarrage) -->
+  <div class="controls" id="controls" style="display:none;">
+    <button class="ctrl-btn" id="pauseBtn">⏸ PAUSE</button>
+    <button class="ctrl-btn" id="muteBtn">🔊 SON</button>
+  </div>
+  <!-- Bouton replay (caché au démarrage) -->
+  <button class="replay" id="replayBtn" style="display:none;" onclick="location.reload()">↻ REJOUER</button>
+</div>
+
+<script>
+  const startOverlay = document.getElementById('startOverlay');
+  const stage = document.getElementById('stage');
+  const replayBtn = document.getElementById('replayBtn');
+  const controls = document.getElementById('controls');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const muteBtn = document.getElementById('muteBtn');
+  const tmr = document.getElementById('timer');
+  const audio = document.getElementById('bgAudio');
+
+  const TARGET_VOL = 0.22; // volume doux (était 0.7)
+  let startTime = 0;
+  let isPaused = false;
+  let pauseStart = 0;
+  let pausedTotal = 0;
+  let finished = false;
+
+  function startFilm() {
+    startOverlay.style.display = 'none';
+    controls.style.display = 'flex';
+
+    // Musique : volume bas + fondu d'entrée doux (1,8s) pour éviter l'attaque brutale
+    if (audio) {
+      audio.volume = 0;
+      audio.play().catch(e => console.log('Audio bloqué (interaction requise) :', e));
+      const fadeStart = performance.now();
+      (function fadeIn() {
+        if (isPaused) { requestAnimationFrame(fadeIn); return; }
+        const t = (performance.now() - fadeStart - pausedTotal) / 1800;
+        audio.volume = Math.max(0, Math.min(TARGET_VOL, t * TARGET_VOL));
+        if (t < 1) requestAnimationFrame(fadeIn);
+      })();
+    }
+
+    startTime = performance.now();
+    tick();
+  }
+
+  function tick() {
+    if (!isPaused && !finished) {
+      const elapsed = (performance.now() - startTime - pausedTotal) / 1000;
+      tmr.textContent = elapsed.toFixed(1) + 's';
+      if (elapsed >= 60) {
+        finished = true;
+        controls.style.display = 'none';
+        replayBtn.style.display = 'block';
+        return;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function togglePause() {
+    if (finished) return;
+    if (!isPaused) {
+      isPaused = true;
+      pauseStart = performance.now();
+      stage.classList.add('paused');
+      if (audio) audio.pause();
+      pauseBtn.textContent = '▶ REPRENDRE';
+    } else {
+      isPaused = false;
+      pausedTotal += performance.now() - pauseStart;
+      stage.classList.remove('paused');
+      if (audio && !audio.muted) audio.play().catch(() => {});
+      pauseBtn.textContent = '⏸ PAUSE';
+    }
+  }
+
+  function toggleMute() {
+    if (!audio) return;
+    audio.muted = !audio.muted;
+    muteBtn.textContent = audio.muted ? '🔇 MUET' : '🔊 SON';
+    if (!audio.muted && !isPaused) audio.play().catch(() => {});
+  }
+
+  startOverlay.addEventListener('click', startFilm, { once: true });
+  pauseBtn.addEventListener('click', togglePause);
+  muteBtn.addEventListener('click', toggleMute);
+  // Barre d'espace = pause/lecture
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { e.preventDefault(); togglePause(); }
+  });
+</script>
+
+</body>
+</html>
